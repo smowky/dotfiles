@@ -136,9 +136,11 @@ set $powermenu ~/.config/sway/scripts/power_menu.sh
     # Note: workspaces can have any name you want, not just numbers.
     # We just use 1-10 as the default.
 
-
 # Rename workspace
 bindsym $mod+Shift+r exec ~/.config/sway/scripts/ws-rename.sh
+
+# Create a new workspace in output
+bindsym $mod+n exec swaymsg workspace number $(swaymsg -t get_workspaces | jq '[.[].num] as $n | first(range(1;100) | . as $i | select($n | index($i) | not))')
 
 #
 # Layout stuff:
@@ -236,7 +238,7 @@ bindsym $mod+Shift+r exec ~/.config/sway/scripts/ws-rename.sh
 # App shortcuts
 #
     # Launch the file explorer
-    bindsym $mod+n exec thunar
+    #bindsym $mod+n exec thunar
 
     # Launch the browser
     bindsym $mod+o exec firefox
@@ -245,7 +247,7 @@ bindsym $mod+Shift+r exec ~/.config/sway/scripts/ws-rename.sh
     # bindsym $mod+Ctrl+v exec cliphist list | fuzzel -d -w 90 -l 30 -p "Select an entry to copy it to your clipboard buffer:"| cliphist decode | wl-copy
     bindsym $mod+Ctrl+v exec vicinae vicinae://launch/clipboard/history
     # Delete an entry from the clipboard manager
-    bindsym $mod+Ctrl+x exec cliphist list | fuzzel -d -w 90 -l 30 -t cc9393ff -S cc9393ff -p "Select an entry to delete it from cliphist:"| cliphist delete
+    # bindsym $mod+Ctrl+x exec cliphist list | fuzzel -d -w 90 -l 30 -t cc9393ff -S cc9393ff -p "Select an entry to delete it from cliphist:"| cliphist delete
     # Note: you can clear all cliphist entries by running `cliphist wipe`
 
 #
