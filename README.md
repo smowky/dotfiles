@@ -14,12 +14,15 @@ Components:
 
 Packages used by the configs and scripts:
 
-- sway, swaylock, swayidle, kanshi, waybar, wofi, mako, autotiling
-- vicinae, nwg-drawer, thunar
+- sway, swayidle, kanshi, waybar, wofi, mako, autotiling
+- gtklock, swaylock (lock screen; `lockman.sh` uses swaylock)
+- vicinae (launcher and clipboard history), nwg-drawer, thunar
 - alacritty (default terminal), foot (foot server started at login)
-- grim, slurp (screenshots), wl-clipboard (`wl-copy`), cliphist
-- brightnessctl, playerctl, pactl (PulseAudio/PipeWire control)
-- jq, curl, python3
+- firefox, obsidian, planify, morgen (applications bound or auto-started)
+- grim, slurp, swappy (screenshots)
+- brightnessctl, playerctl, pamixer (volume keys), pactl (waybar volume module)
+- nm-applet, firewall-applet, eos-welcome (EndeavourOS)
+- jq, curl, python3, localectl (keyboard layout script)
 - polkit-gnome (authentication agent)
 
 Prerequisites: install the base setup from the sway bootstrap demo:
@@ -32,10 +35,10 @@ Each top-level directory maps to a directory under `~/.config/`:
 - `sway/`: `config` includes everything in `config.d/`
   - `config.d/default`: variables, key bindings, `$launcher`, `$menu`, `$term`
   - `config.d/autostart_applications`: `exec` lines run at login
-  - `config.d/input`, `output`, `theme`, `clamshell`, `application_defaults`, `environments`, `50-systemd-user.conf`
-  - `keyboard.conf`: keyboard layout
+  - `config.d/input`, `output`, `theme`, `clamshell`, `application_defaults`, `50-systemd-user.conf`
+  - `keyboard.conf`: reference list of XKB layouts. Not included by the config; kept for lookup.
   - `cheatsheet`: key binding reference
-  - `scripts/`: helper scripts called from sway and kanshi
+  - `scripts/`: helper scripts called from sway and kanshi (`map_workspaces.sh`, `keyboard-layout.sh`, and others)
 - `kanshi/config`: output profiles
 - `waybar/`: `config` (modules, top bar), `style.css`, `scripts/`
 - `wofi/`: `config`, `config.power`, `config.screenshot`, `style.css`, `style.widgets.css`, `windows.py`
@@ -62,6 +65,7 @@ Spaces in the location are fine. The script encodes them.
 
 - Terminal: `$term` in `sway/config.d/default` (alacritty)
 - App launcher: `$launcher = vicinae toggle`. Fuzzel is available as a commented-out alternative.
+- Clipboard history: `vicinae` (`$mod+Ctrl+v`)
 - Application menu: `$menu = nwg-drawer`
 - Power menu: `sway/scripts/power_menu.sh` (wofi)
 
@@ -75,13 +79,15 @@ Spaces in the location are fine. The script encodes them.
 - `work_3_monitors`: laptop panel plus two HP Z24i G2 monitors
 - `work_22monitors`: laptop panel disabled, two HP Z24i G2 monitors
 
-Monitor names are EDID serial strings and are specific to this hardware. Edit them for other machines. Each profile runs `sway/scripts/map_workspaces.sh`, which assigns workspaces to outputs.
+Monitor names are EDID serial strings and are specific to this hardware. Edit them for other machines. Each profile runs `sway/scripts/map_workspaces.sh`, which assigns workspaces 1-5 to the left output and 6-10 to the right output, based on the outputs present.
 
-The sway `config.d/output` and `environments` files also name outputs (`DP-7`, `DP-8`). Keep those in sync with kanshi.
+Workspace-to-output mapping lives only in `map_workspaces.sh`. Sway's `output` file does not assign workspaces.
 
 ## Top bar
 
 Waybar is the only bar. It runs at the top of each output (`layer: top`, `position: top`). Sway hands the bar to waybar through `swaybar_command waybar` in `sway/config.d/theme`.
+
+Waybar's volume module uses `pactl`. The volume key bindings in sway use `pamixer`.
 
 ## Key bindings
 
