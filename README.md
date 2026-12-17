@@ -41,7 +41,7 @@ Each top-level directory maps to a directory under `~/.config/`:
   - `cheatsheet`: key binding reference
   - `scripts/`: helper scripts called from sway and kanshi
 - `kanshi/config`: output profiles
-- `waybar/`: `config` (modules, top bar), `style.css`, `scripts/` (weather, power menu, key bindings popup, battery)
+- `waybar/`: `config` (modules, top bar), `style.css`, `scripts/` (weather, key bindings popup, battery)
 
 ## Installation
 
@@ -67,8 +67,7 @@ Vicinae does all launching and list menus. The sway scripts and the waybar butto
 - Clipboard history (`$mod+Ctrl+v`): vicinae.
 - Application menu (`$mod+Shift+d`): nwg-drawer. Started resident at login.
 - Window switcher (`$mod+Tab`): `sway/scripts/window_switcher.sh`, a vicinae list of open windows.
-- Power menu, keyboard (`$mod+Shift+e`): `sway/scripts/power_menu.sh`.
-- Power menu, waybar (right side): `waybar/scripts/power-menu.sh`.
+- Power menu (`$mod+Shift+e` and the waybar power button): `sway/scripts/power_menu.sh`. Every action except Lock asks Yes/No first.
 - Workspace rename (`$mod+Shift+r`): `sway/scripts/ws-rename.sh`.
 
 Terminal: `$term` in `sway/config.d/default` is alacritty. The waybar on-click actions also use alacritty.

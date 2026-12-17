@@ -242,7 +242,7 @@
 
     "custom/power": {
         "format":"⏻",
-        "on-click": "exec ~/.config/waybar/scripts/power-menu.sh",
+        "on-click": "exec ~/.config/sway/scripts/power_menu.sh",
         "tooltip": false
     },
 
