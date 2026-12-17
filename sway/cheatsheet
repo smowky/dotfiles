@@ -17,7 +17,7 @@ Mod+f3              Obsidian scratchpad (show/hide)
 ## Windows and session
 
 Mod+q               Close focused window
-Mod+p               Window switcher (vicinae list of windows)
+Mod+Tab             Window switcher (vicinae list of windows)
 Mod+Shift+e         Power menu (vicinae)
 Mod+Escape          Lock screen (gtklock)
 Mod+Shift+c         Reload sway config

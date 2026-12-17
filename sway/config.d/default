@@ -43,7 +43,7 @@ set $powermenu ~/.config/sway/scripts/power_menu.sh
     bindsym $mod+Escape exec gtklock
 
     # Window switcher
-    bindsym $mod+p exec ~/.config/sway/scripts/window_switcher.sh
+    bindsym $mod+Tab exec ~/.config/sway/scripts/window_switcher.sh
 
     # Move windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.

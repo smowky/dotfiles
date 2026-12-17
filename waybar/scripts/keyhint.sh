@@ -7,7 +7,7 @@ yad --title="Sway key bindings" --no-buttons --geometry=520x640-15-40 --list \
   "Mod+Return" "Terminal (alacritty)" \
   "Mod+d" "Launcher (vicinae)" \
   "Mod+Shift+d" "Application menu (nwg-drawer)" \
-  "Mod+p" "Window switcher (vicinae)" \
+  "Mod+Tab" "Window switcher (vicinae)" \
   "Mod+Shift+e" "Power menu (vicinae)" \
   "Mod+Escape" "Lock screen (gtklock)" \
   "Mod+Ctrl+v" "Clipboard history (vicinae)" \

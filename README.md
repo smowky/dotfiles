@@ -66,7 +66,7 @@ Vicinae does all launching and list menus. The sway scripts and the waybar butto
 - Launcher (`$mod+d`, waybar launcher button): `vicinae toggle`. Needs `vicinae server`, started at login.
 - Clipboard history (`$mod+Ctrl+v`): vicinae.
 - Application menu (`$mod+Shift+d`): nwg-drawer. Started resident at login.
-- Window switcher (`$mod+p`): `sway/scripts/window_switcher.sh`, a vicinae list of open windows.
+- Window switcher (`$mod+Tab`): `sway/scripts/window_switcher.sh`, a vicinae list of open windows.
 - Power menu, keyboard (`$mod+Shift+e`): `sway/scripts/power_menu.sh`.
 - Power menu, waybar (right side): `waybar/scripts/power-menu.sh`.
 - Workspace rename (`$mod+Shift+r`): `sway/scripts/ws-rename.sh`.
