@@ -1,183 +1,90 @@
-# EndeavourOS Sway Edition Cheatsheet
+# Sway cheatsheet
 
-- Hello and welcome to EndeavourOS Sway Edition! We'll admit this is not
-  vanilla Sway and it isn't desinged to be. It's loosely themed around the
-  ArcDark colorscheme chosen for stability and ease of implementation. The
-  default bar is Waybar, not Swaybar -- once again chosen for ease of use,
-  stability and the options it offers.
+Mod is the Super (Windows/Logo) key, Mod4. Source of truth: sway/config.d/default.
+Click the keyboard-layout module in waybar for a popup with the main bindings.
 
-- Sway is documented through man pages -- unlike i3. To get a overview of what
-  to expect, read 'man 5 sway'. The pages are spilt into topics. Some of the
-  important ones are listed at the bottom of the document. Waybar is also
-  documented through man pages, see 'man 5 waybar'.
+## Launchers and apps
 
-- Our file structure is split for easier use. The names of the files (e.g.
-  'output') refer to the part they play.
+Mod+Return          Terminal (alacritty)
+Mod+d               Launcher (vicinae toggle)
+Mod+Shift+d         Application menu (nwg-drawer)
+Mod+Ctrl+v          Clipboard history (vicinae)
+Mod+o               Firefox
+Mod+f1              Morgen scratchpad (show/hide)
+Mod+f2              Planify scratchpad (show/hide)
+Mod+f3              Obsidian scratchpad (show/hide)
 
-- If you experience issues with your cursor, edit '~/.profile' and comment out
-  'export WLR_NO_HARDWARE_CURSORS=1'
+## Windows and session
 
-- We hope you enjoy your time with it. Again, welcome to EndeavorOS Sway
-  Edition and make sure you join the Forum or our Telegram. We'd love to hear
-  from you!
+Mod+q               Close focused window
+Mod+p               Window switcher (fuzzel list of windows)
+Mod+Shift+e         Power menu (fuzzel)
+Mod+Escape          Lock screen (gtklock)
+Mod+Shift+c         Reload sway config
+Mod+Shift+r         Rename current workspace
 
-MOD key is set to the WINKEY/LINKEY
+## Focus and move
 
-# start floating xfce4-terminal
-MOD+Return
+Mod+h / j / k / l   Focus left / down / up / right (also Mod+arrow keys)
+Mod+Shift+h/j/k/l   Move focused window (also Mod+Shift+arrow keys)
+Mod1+arrows         Focus the next monitor (Mod1 is Alt)
+Mod1+Shift+arrows   Move the focused window to the next monitor
+Mod+a               Focus the parent container
+Mod+space           Switch focus between tiling and floating windows
 
-# start fixed termite-terminal
-MOD+Shift+Return
+## Workspaces
 
-# kill focused window
-MOD+q
+Mod+1 ... Mod+9     Switch to workspace 1-9
+Mod+0               Switch to workspace 10
+Mod+Shift+1 ... 0   Move focused window to workspace 1-10
+Mod+n               Create the next free workspace and switch to it
 
-# Application menu - wofi:
-MOD+d
+Workspaces 1-5 are on the left monitor and 6-10 on the right one. This is set by
+sway/scripts/map_workspaces.sh, which kanshi runs when the monitor layout changes.
 
-# Activities:
-MOD+p
+## Layout
 
-# Power-Menu:
-MOD+Shift+e
+Mod+v               Split vertical (applies to the next window)
+Mod+b               Split horizontal (applies to the next window)
+Mod+s               Stacking layout
+Mod+w               Tabbed layout
+Mod+e               Toggle split layout
+Mod+f               Fullscreen toggle
+Mod+Shift+space     Toggle floating for the focused window
 
-# Lock the system
-MOD+f1
+## Resize
 
-# reload the configuration file
-MOD+Shift+c
+Mod+Ctrl+h/j/k/l    Resize (also Mod+Ctrl+arrow keys), 10 px per press
+Mod+scroll          Resize a floating window (mouse wheel over the window)
+Mod+Shift+scroll    Resize a floating window horizontally
+Mod+left drag       Move a floating window
+Mod+right drag      Resize a floating window
 
-# change window focus,like vim
-MOD+h focus left
-MOD+j focus down
-MOD+k focus up
-MOD+l focus right
+## Scratchpad
 
-# alternatively, you can use the cursor keys:
-MOD+Left focus left
-MOD+Down focus down
-MOD+Up focus up
-MOD+Right focus right
+Mod+Shift+minus     Send the focused window to the scratchpad
+Mod+minus           Show or hide scratchpad windows (cycles through them)
 
-# move a focused window
-MOD+Shift+h move left
-MOD+Shift+j move down
-MOD+Shift+k move up
-MOD+Shift+l move right
+## Screenshots
 
-# alternatively, you can use the cursor keys:
-MOD+Shift+Left move left
-MOD+Shift+Down move down
-MOD+Shift+Up move up
-MOD+Shift+Right move right
+Print               Select an area, then annotate in swappy
+Ctrl+Print          Screenshot of one window (sway/scripts/screenshot_window.sh)
+Shift+Print         Screenshot of the current display (sway/scripts/screenshot_display.sh)
 
-# split in horizontal orientation (changes take place on next opened window):
-MOD+b
+## Media and hardware keys
 
-# split in vertical orientation (changes take place on next opened window):
-MOD+v
+XF86AudioLowerVolume   Volume down (pamixer)
+XF86AudioMute          Mute toggle (pamixer)
+XF86AudioRaiseVolume   Volume up (pamixer)
+XF86AudioPlay/Next/Prev  Play-pause, next, previous (playerctl)
+XF86MonBrightnessUp/Down Backlight +5% / -5% (brightnessctl)
 
-# enter fullscreen mode for the focused container:
-MOD+f fullscreen toggle
+## Where things are configured
 
-# change container layout (stacked, tabbed, toggle split):
-MOD+s layout stacking
-MOD+w layout tabbed
-MOD+e layout toggle split
-
-# toggle tiling / floating:
-MOD+Shift+space floating toggle
-
-# change focus between tiling / floating windows:
-MOD+space focus mode_toggle
-
-# focus the parent container:
-MOD+a focus parent
-
-# resize floating window:
-MOD+right mouse button
-
-# move floating window:
-MOD+left mouse button
-
-# scratchpad:
-MOD+Shift+Minus move scratchpad
-MOD+minus scratchpad cycle
-
-# resize mode:
-MOD+r
-
-# resize,like vim:
-h focus left
-j focus down
-k focus up
-l focus right
-
-# alternatively, you can use the cursor keys:
-Left focus left
-Down focus down
-Up focus up
-Right focus right
-
-# Return to default mode:
-Return or Escape
-
-# Workspaces:
-#
- # Switch to workspace
-   MOD+1 workspace number 1
-   MOD+2 workspace number 2
-   MOD+3 workspace number 3
-   MOD+4 workspace number 4
-   MOD+5 workspace number 5
-   MOD+6 workspace number 6
-   MOD+7 workspace number 7
-   MOD+8 workspace number 8
-   MOD+9 workspace number 9
-   MOD+0 workspace number 10
-  # Move focused container to workspace:
-   MOD+Shift+1 move container to workspace number 1
-   MOD+Shift+2 move container to workspace number 2
-   MOD+Shift+3 move container to workspace number 3
-   MOD+Shift+4 move container to workspace number 4
-   MOD+Shift+5 move container to workspace number 5
-   MOD+Shift+6 move container to workspace number 6
-   MOD+Shift+7 move container to workspace number 7
-   MOD+Shift+8 move container to workspace number 8
-   MOD+Shift+9 move container to workspace number 9
-   MOD+Shift+0 move container to workspace number 10
-
-
-# Multimedia Keys (be aware that these may not work for every keyboard):
-They are enabled -  you may need to hold down the function key while doing so.
-
-   # Screenshots:
-    PrintSrc for full screenshot
-    Shift+PrintSrc for screenshot options
-
-# App Shortcuts:
-MOD+n thunar
-MOD+o firefox
-
-# Screens
-MOD+u swap workspace left to right
-# Other Things:
-
-  # Input - ~/.config/sway/config.d/input
-    # You can get the names of your inputs by running: swaymsg -t get_inputs
-    # Put your touchpad's IDENFICATOR to replace "Touchpad-ID" (keep the quotation marks)
-    # Read `man 5 sway-input` for more information about this section.
-
-  # Output - ~/.config/sway/config.d/output
-    # You can get the names of your outputs by running: swaymsg -t get_outputs
-    # Read `man 5 sway-output` for more information about this section.
-
-  # Wallpaper - ~/.config/sway/config.d/theme
-    # exec swaybg -i /path/to/wallpaper
-
-  # Waybar - ~/.config/waybar/config : ~/.config/waybar/style.css
-    # It is an external bar we have chosen because of the option's it allows.
-    # If you wish to use the default swaybar - ~/.config/sway/config.d/theme and change waybar to sway-bar
-    # Read `man 5 sway-bar` for more information about this section
-
-  # Autostart - ~/.config/sway/config.d/autostart_applications
+config.d/default               Bindings and variables ($term, $launcher, $menu)
+config.d/autostart_applications Programs started at login
+config.d/input                 Touchpad, numlock, keyboard layout
+config.d/output                Monitor notes (monitor layout is in kanshi/config)
+config.d/theme                 Gaps, borders, colours, waybar
+config.d/application_defaults  Floating and scratchpad rules per app
+kanshi/config                  Monitor profiles

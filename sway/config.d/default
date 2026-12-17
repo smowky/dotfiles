@@ -218,7 +218,7 @@ bindsym $mod+n exec swaymsg workspace number $(swaymsg -t get_workspaces | jq '[
 #
     bindsym {
         # Volume
-#        XF8AudioRaiseVolume exec pamixer -ui 2
+        XF86AudioRaiseVolume exec pamixer -ui 2
         XF86AudioLowerVolume exec pamixer -ud 2
         XF86AudioMute exec pamixer --toggle-mute
 
