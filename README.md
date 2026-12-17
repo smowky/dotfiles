@@ -6,20 +6,16 @@ Components:
 - sway: tiling Wayland compositor
 - kanshi: output (monitor) profiles
 - waybar: top bar
-- vicinae: application launcher and clipboard history
+- vicinae: application launcher, clipboard history, and all list menus
 - nwg-drawer: application menu (grid of installed apps)
-- fuzzel: list menus (window switcher, keyboard power menu)
-- wofi: list menus (waybar launcher, waybar power menu)
 
 ## Requirements
 
 Packages used by the configs and scripts:
 
 - sway, swayidle, kanshi, waybar, mako, autotiling
-- wofi (waybar launcher and waybar power menu)
-- fuzzel (window switcher and keyboard power menu)
 - gtklock, swaylock (lock screen; `lockman.sh` uses swaylock)
-- vicinae (launcher and clipboard history), nwg-drawer, thunar
+- vicinae (launcher, clipboard history, list menus), nwg-drawer, thunar
 - alacritty (terminal, used by `$term` and the waybar on-click actions), foot (foot server started at login)
 - yad (key binding popup opened from the waybar keyboard-layout module)
 - firefox, obsidian, planify, morgen (applications bound or auto-started)
@@ -46,7 +42,6 @@ Each top-level directory maps to a directory under `~/.config/`:
   - `scripts/`: helper scripts called from sway and kanshi
 - `kanshi/config`: output profiles
 - `waybar/`: `config` (modules, top bar), `style.css`, `scripts/` (weather, power menu, key bindings popup, battery)
-- `wofi/`: `config` (launcher), `config.power` (waybar power menu), `style.css`, `style.widgets.css`, `windows.py`
 
 ## Installation
 
@@ -66,21 +61,17 @@ Spaces in the location are fine. The script encodes them.
 
 ### Menus and launchers
 
-Each menu has one job. Which tool opens it depends on where it is opened from:
+Vicinae does all launching and list menus. The sway scripts and the waybar buttons use `vicinae dmenu`, which shows a list read from stdin and prints the choice.
 
-- Launcher (`$mod+d`): vicinae. Needs `vicinae server`, started at login.
-- Application menu (`$mod+Shift+d`): nwg-drawer. Started resident at login.
-- Window switcher (`$mod+p`): `sway/scripts/window_switcher.sh`, a fuzzel list of open windows.
-- Power menu, keyboard (`$mod+Shift+e`): `sway/scripts/power_menu.sh`, a fuzzel list.
-- Launcher button, waybar top left: wofi `drun`, using `wofi/config`.
-- Power button, waybar right side: `waybar/scripts/power-menu.sh`, a wofi list using `wofi/config.power`.
+- Launcher (`$mod+d`, waybar launcher button): `vicinae toggle`. Needs `vicinae server`, started at login.
 - Clipboard history (`$mod+Ctrl+v`): vicinae.
+- Application menu (`$mod+Shift+d`): nwg-drawer. Started resident at login.
+- Window switcher (`$mod+p`): `sway/scripts/window_switcher.sh`, a vicinae list of open windows.
+- Power menu, keyboard (`$mod+Shift+e`): `sway/scripts/power_menu.sh`.
+- Power menu, waybar (right side): `waybar/scripts/power-menu.sh`.
+- Workspace rename (`$mod+Shift+r`): `sway/scripts/ws-rename.sh`.
 
-Fuzzel and wofi are both installed. The sway keybindings use fuzzel; the waybar buttons use wofi. The two power menus are separate: the keyboard one and the waybar one.
-
-`wofi/windows.py` is not called by any config in this repo.
-
-Terminal: `$term` in `sway/config.d/default` is alacritty. The waybar on-click actions and `term=` in `wofi/config` also use alacritty.
+Terminal: `$term` in `sway/config.d/default` is alacritty. The waybar on-click actions also use alacritty.
 
 ### Output profiles (kanshi)
 

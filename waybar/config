@@ -236,7 +236,7 @@
 
     "custom/launcher": {
         "format":" ",
-        "on-click": "exec wofi -c ~/.config/wofi/config -I",
+        "on-click": "exec vicinae toggle",
         "tooltip": false
     },
 
