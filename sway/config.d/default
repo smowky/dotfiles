@@ -43,7 +43,7 @@ set $powermenu ~/.config/sway/scripts/power_menu.sh
     bindsym $mod+Escape exec gtklock
 
     # Window switcher
-    bindsym $mod+p exec ~/.config/sway/scripts/window_switcher.sh
+    bindsym $mod+Tab exec ~/.config/sway/scripts/window_switcher.sh
 
     # Move windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
@@ -218,7 +218,7 @@ bindsym $mod+n exec swaymsg workspace number $(swaymsg -t get_workspaces | jq '[
 #
     bindsym {
         # Volume
-#        XF8AudioRaiseVolume exec pamixer -ui 2
+        XF86AudioRaiseVolume exec pamixer -ui 2
         XF86AudioLowerVolume exec pamixer -ud 2
         XF86AudioMute exec pamixer --toggle-mute
 

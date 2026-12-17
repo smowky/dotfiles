@@ -9,13 +9,13 @@
     "modules-left": [
         "custom/launcher",
         "sway/workspaces",
-        "sway/mode",
+        "sway/mode"
     ],
- 
+
     "modules-center": [
         "clock",
         "custom/weather",
-        "sway/scratchpad",
+        "sway/scratchpad"
     ],
 
     "modules-right": [
@@ -31,7 +31,7 @@
         "backlight#icon",
         "backlight#value",
         "tray",
-        "custom/power",
+        "custom/power"
     ],
 
     // Modules
@@ -60,7 +60,7 @@
 
     "custom/PBPbattery": {
         "exec": "~/.config/waybar/scripts/PBPbattery.sh",
-        "format": "{}",
+        "format": "{}"
     },
     // https://man.archlinux.org/man/extra/waybar/waybar-clock.5.en
     "clock": {
@@ -97,9 +97,9 @@
         "format": "  {usage}% ({load})", // Icon: microchip
         "states": {
             "warning": 70,
-            "critical": 90,
+            "critical": 90
         },
-        "on-click": "xfce4-terminal -e 'htop'",
+        "on-click": "alacritty --title waybar_htop -e htop"
     },
 
     "custom/keyboard-layout": {
@@ -110,13 +110,13 @@
         // Signal sent by Sway key binding (~/.config/sway/key-bindings)
         "signal": 1, // SIGHUP
         "tooltip": false,
-        "on-click": "~/.config/waybar/scripts/keyhint.sh",
+        "on-click": "~/.config/waybar/scripts/keyhint.sh"
     },
 
     "memory": {
         "interval": 5,
         "format": " {}%", // Icon: memory
-        "on-click": "xfce4-terminal -e 'htop'", 
+        "on-click": "alacritty --title waybar_htop -e htop",
         "states": {
             "warning": 70,
             "critical": 90
@@ -129,13 +129,13 @@
         "format-ethernet": "  {ifname}: {ipaddr}/{cidr}", // Icon: ethernet
         "format-disconnected": "⚠  Disconnected",
         "tooltip-format": "{ifname}: {ipaddr}",
-        "on-click": "xfce4-terminal -e 'nmtui'",
+        "on-click": "alacritty --title waybar_nmtui -e nmtui"
     },
     "network#vpn": {
         "interface": "tun0",
         "format": "  {essid} ({signalStrength}%)",
         "format-disconnected": "⚠  Disconnected",
-        "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
     },
 
     "sway/mode": {
@@ -152,7 +152,7 @@
         "disable-scroll": true,
         "disable-markup" : false,
         "all-outputs": false,
-        "format": "  {icon}  ",
+        "format": "  {icon}  "
         //"format":"{icon}",
         //"format-icons": {
             //"1": "",
@@ -187,7 +187,7 @@
         },
         "on-click": "pavucontrol",
         "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +2%",
-        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -2%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -2%"
     },
 
     // to use the weather module replace <your_location> with your city or town
@@ -195,12 +195,12 @@
     "custom/weather": {
         "exec": "~/.config/waybar/scripts/weather.sh",
         "return-type": "json",
-        "interval": 600,
+        "interval": 600
     },
 
     "tray": {
         "icon-size": 18,
-        "spacing":10,
+        "spacing":10
      },
 
     "backlight#icon": {
@@ -224,7 +224,7 @@
 
     "custom/terminal": {
         "format": " ",
-        "on-click": "exec xfce4-terminal",
+        "on-click": "exec alacritty",
         "tooltip": false
     },
 
@@ -236,14 +236,14 @@
 
     "custom/launcher": {
         "format":" ",
-        "on-click": "exec wofi -c ~/.config/wofi/config -I",
-        "tooltip": false,
+        "on-click": "exec vicinae toggle",
+        "tooltip": false
     },
 
     "custom/power": {
         "format":"⏻",
         "on-click": "exec ~/.config/waybar/scripts/power-menu.sh",
-        "tooltip": false,
+        "tooltip": false
     },
 
     "bluetooth": {
@@ -254,6 +254,6 @@
         "tooltip-format": "{controller_alias}\t{controller_address}",
         "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
          "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-        "on-click": "blueman-manager",
-    },
+        "on-click": "blueman-manager"
+    }
 }

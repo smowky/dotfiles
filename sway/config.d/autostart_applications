@@ -5,8 +5,6 @@ exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 
 # Idle configuration
 exec swayidle idlehint 1
-#exec_always swayidle -w before-sleep "gtklock -d" # debugging red screen sleep/wakeup
-#exec_always pkill swayidle; ~/.config/sway/scripts/swayidle-hooks.sh
 
 # Desktop notifications
 exec mako
@@ -17,7 +15,7 @@ exec foot --server
 # Autotiling
 exec autotiling
 
-     
+
 # Network Applet
 exec nm-applet --indicator
 
@@ -26,9 +24,6 @@ exec sleep 2 && firewall-applet
 
 # Welcome App
 exec eos-welcome --startdelay=3
-
-# Sway Fader
-# exec python3 ~/.config/sway/scripts/swayfader.py
 
 # nwg-drawer
 exec nwg-drawer -r -c 7 -is 90 -mb 10 -ml 50 -mr 50 -mt 10
@@ -44,7 +39,7 @@ exec vicinae server
 
 exec planify
 for_window [app_id="io.github.alainm23.planify"] move to scratchpad
- 
+
 exec obsidian
 for_window [app_id="obsidian"] move to scratchpad
 
