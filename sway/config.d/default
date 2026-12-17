@@ -42,7 +42,7 @@ set $powermenu ~/.config/sway/scripts/power_menu.sh
     # Lock screen
     bindsym $mod+Escape exec gtklock
 
-    # Activities
+    # Window switcher
     bindsym $mod+p exec ~/.config/sway/scripts/window_switcher.sh
 
     # Move windows by holding down $mod and left mouse button.
@@ -104,9 +104,7 @@ set $powermenu ~/.config/sway/scripts/power_menu.sh
 #
 # Workspaces:
 #
-    # Workspace bindings are using bindcode instead of bindsym for better Azerty compatibility.
-    # https://github.com/EndeavourOS-Community-Editions/sway/pull/81
-    # Use wev to find keycodes for setting up other bindings this way.
+    # Workspace bindings use bindsym.
 
     bindsym {
         # Switch to workspace
@@ -243,12 +241,8 @@ bindsym $mod+n exec swaymsg workspace number $(swaymsg -t get_workspaces | jq '[
     # Launch the browser
     bindsym $mod+o exec firefox
 
-    # Launch the clipboard manager
-    # bindsym $mod+Ctrl+v exec cliphist list | fuzzel -d -w 90 -l 30 -p "Select an entry to copy it to your clipboard buffer:"| cliphist decode | wl-copy
+    # Clipboard history (vicinae)
     bindsym $mod+Ctrl+v exec vicinae vicinae://launch/clipboard/history
-    # Delete an entry from the clipboard manager
-    # bindsym $mod+Ctrl+x exec cliphist list | fuzzel -d -w 90 -l 30 -t cc9393ff -S cc9393ff -p "Select an entry to delete it from cliphist:"| cliphist delete
-    # Note: you can clear all cliphist entries by running `cliphist wipe`
 
 #
 # Screenshots

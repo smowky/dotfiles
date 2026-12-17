@@ -15,26 +15,4 @@
 #
 #output bg * /usr/share/endeavouros/backgrounds/eos_wallpapers_community/stars.png fill
 #
-workspace 1 output $SWAY_LEFT_OUTPUT
-workspace 2 output $SWAY_LEFT_OUTPUT
-workspace 3 output $SWAY_LEFT_OUTPUT
-workspace 4 output $SWAY_LEFT_OUTPUT
-workspace 5 output $SWAY_LEFT_OUTPUT
-workspace 6 output $SWAY_RIGHT_OUTPUT
-workspace 7 output $SWAY_RIGHT_OUTPUT
-workspace 8 output $SWAY_RIGHT_OUTPUT
-workspace 9 output $SWAY_RIGHT_OUTPUT
-workspace 0 output $SWAY_RIGHT_OUTPUT
-
-
-# Run workspace mapping script on output events
-# This triggers every time a monitor connects/disconnects
-for_window [con_mark="workspace_mapper"] exec_always ~/.config/sway/scripts/map_workspaces.sh
-
-# Better: use output event directly (Sway 1.6+)
-# The correct syntax:
-# bindsym --to-code <key> output <name> exec ...
-# Instead, Sway supports "exec" on "output" events:
-# We'll use the "output *" event:
-#
-# exec_always "systemctl --user restart kanshi.service"
+# Workspace-to-output mapping is handled by scripts/map_workspaces.sh (run from kanshi profiles).

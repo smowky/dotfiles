@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Put workspaces 1-5 on the left output and 6-9,0 on the right output.
+# Put workspaces 1-5 on the left output and 6-10 on the right output.
 # Run from kanshi (`exec` in every profile) after an output configuration change.
 #
 # Output choice (by physical position, .rect.x):
@@ -10,7 +10,7 @@
 
 LAPTOP="eDP-1"
 LEFT_WS=(1 2 3 4 5)
-RIGHT_WS=(6 7 8 9 0)
+RIGHT_WS=(6 7 8 9 10)
 LOG="${XDG_RUNTIME_DIR:-/tmp}/map_workspaces.log"
 
 log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
