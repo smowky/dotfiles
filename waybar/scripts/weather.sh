@@ -1,6 +1,6 @@
 #!/bin/bash
 
-LOC="$1"
+LOC="${1:-${WEATHER_LOCATION:-Prague}}"
 # HTML encode string as %20
 LOCATION=$(sed -e "s/ /%20/g" <<<"$LOC")
 content=$(curl -sS "https://thisdavej.azurewebsites.net/api/weather/current?loc=$LOCATION&deg=C")
