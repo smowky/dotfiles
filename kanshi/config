@@ -14,6 +14,7 @@ profile home_2_monitors {
 
 profile laptop_only {
   output eDP-1 mode 1920x1080@60.012Hz position 0,0
+  exec ~/.config/sway/scripts/map_workspaces.sh
 }
 
 profile work_3_monitors {
@@ -30,3 +31,8 @@ profile work_22monitors {
   exec ~/.config/sway/scripts/map_workspaces.sh
 }
 
+profile home_1_monitor {
+  output eDP-1 mode 1920x1080@60.012Hz position 0,0
+  output "BNQ BenQ GW2470 6AF02336019" mode 1920x1080@60.000Hz position 1920,0
+  exec ~/.config/sway/scripts/map_workspaces.sh
+}
